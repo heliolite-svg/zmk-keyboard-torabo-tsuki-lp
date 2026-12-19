@@ -41,7 +41,7 @@
  */
 / {
     behaviors {
-        hires_dial_radial_controller_button: hires_dial_radial_controller_button_placeholder {
+        hires_dial_radial_controller_button: radial_button_placeholder {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&none>;
