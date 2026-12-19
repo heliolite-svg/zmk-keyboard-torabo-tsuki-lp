@@ -1,2 +1,53 @@
+/*
+ * config/keymap.keymap is edited with keymap-editor, whose parser does not
+ * understand preprocessor conditionals (#if/#ifdef/...). Keep that file free of
+ * them and put anything that depends on the enabled snippets here instead.
+ *
+ * Key positions in config/keymap.keymap are fixed for every build:
+ *   0-65  key matrix
+ *   66-70 4-direction switch (up, down, left, right, push)
+ *   71    hires dial push button
+ * Positions for hardware that is not enabled never fire.
+ */
 
 #include "../../../config/keymap.keymap"
+
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+
+#include <behaviors/hires_dial.dtsi>
+
+&{/keymap/layer_0} {
+    sensor-bindings = <&hires_dial_scroll 1 1>;
+};
+
+&{/keymap/layer_1} {
+    sensor-bindings = <&hires_dial_scroll 10 1>;
+};
+
+&{/keymap/layer_2} {
+    sensor-bindings = <&hires_dial_encoder C_VOL_UP C_VOL_DN>;
+};
+
+&{/keymap/layer_3} {
+    /* Quarter-speed Radial Controller motion: output/input = 1/4. */
+    sensor-bindings = <&hires_dial_radial_controller 4 1>;
+};
+
+#else
+
+/*
+ * config/keymap.keymap refers to &hires_dial_radial_controller_button.
+ * Without the hires dial it is a placeholder that does nothing.
+ */
+/ {
+    behaviors {
+        hires_dial_radial_controller_button: hires_dial_radial_controller_button_placeholder {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&none>;
+            display-name = "Radial Button (N/A)";
+        };
+    };
+};
+
+#endif

@@ -73,7 +73,15 @@
         { "row": 4, "col": 10, "x": 11, "y": 4 },
         { "row": 4, "col": 11, "x": 12, "y": 4 },
         { "row": 4, "col": 12, "x": 13, "y": 4 },
-        { "row": 4, "col": 13, "x": 14, "y": 4 }
+        { "row": 4, "col": 13, "x": 14, "y": 4 },
+
+        { "row": 5, "col":  0, "x":  7, "y": 5.5, "label": "4-dir Up" },
+        { "row": 5, "col":  1, "x":  7, "y": 7.5, "label": "4-dir Down" },
+        { "row": 5, "col":  2, "x":  6, "y": 6.5, "label": "4-dir Left" },
+        { "row": 5, "col":  3, "x":  8, "y": 6.5, "label": "4-dir Right" },
+        { "row": 5, "col":  4, "x":  7, "y": 6.5, "label": "4-dir Push" },
+
+        { "row": 6, "col":  0, "x":  9.5, "y": 6.5, "label": "Dial Push" }
       ]
     }
   },
