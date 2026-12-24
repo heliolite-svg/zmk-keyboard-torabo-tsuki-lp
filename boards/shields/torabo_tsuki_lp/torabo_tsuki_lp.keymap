@@ -12,6 +12,35 @@
 
 #include "../../../config/keymap.keymap"
 
+/*
+ * Trackball (pointing_listener, enabled by the input-listener snippet).
+ * Layer numbers and key positions refer to config/keymap.keymap:
+ *   layer 4 = MOUSE  (positions 34/35 = left/right click)
+ *   layer 5 = SCROLL
+ */
+#include <dt-bindings/zmk/input_transform.h>
+
+&pointing_listener {
+    /* Auto mouse layer: moving the ball activates the MOUSE layer. */
+    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                       <&zip_temp_layer 4 100000>;
+
+    /* While the SCROLL layer is active, the ball scrolls instead of moving the cursor. */
+    scroll {
+        layers = <5>;
+        input-processors = <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,
+                           <&zip_xy_to_scroll_mapper>,
+                           <&zip_scroll_scaler 1 2>;
+    };
+};
+
+&zip_temp_layer {
+    /* Pressing the click keys does not leave the MOUSE layer; any other key does. */
+    excluded-positions = <34 35>;
+    /* Do not activate the MOUSE layer within 400 ms after typing. */
+    require-prior-idle-ms = <400>;
+};
+
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 
 #include <behaviors/hires_dial.dtsi>
